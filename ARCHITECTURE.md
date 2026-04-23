@@ -483,7 +483,7 @@ The Saudi Personal Data Protection Law (نظام حماية البيانات ا�
 
 This system is designed to be operated via Claude Code as an AI agent skill, not deployed as traditional software infrastructure. The "deployment" is:
 
-1. **Skill installation**: `/plugin install coreyhaines31/marketingskills`
+1. **Skill installation**: `/plugin install bakrsabeeh/salla-apps-growth-agentic-workforce`
 2. **salla-partner-mcp configuration**: connect to partners.salla.com
 3. **Webhook configuration**: register Salla webhooks via `salla_create_webhook`
 4. **Integration credentials**: configure WhatsApp BSP, email provider, analytics

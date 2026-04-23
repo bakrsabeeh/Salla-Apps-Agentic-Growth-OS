@@ -239,7 +239,7 @@ skills/salla-apps-growth-agentic-workforce/
 
 ### Option 1: Full System Activation
 
-1. Install the marketingskills plugin: `/plugin install coreyhaines31/marketingskills`
+1. Install the plugin: `/plugin install bakrsabeeh/salla-apps-growth-agentic-workforce`
 2. Invoke the skill in Claude Code: `/salla-apps-growth-agentic-workforce`
 3. Provide your app URL on apps.salla.sa
 4. The Chief Growth Orchestrator walks you through full activation
@@ -317,7 +317,7 @@ When all 23 agents are running for 90+ days:
 
 ## Contributing
 
-This system is part of the [marketingskills](https://github.com/coreyhaines31/marketingskills) repository.
+This system is part of the [salla-apps-growth-agentic-workforce](https://github.com/bakrsabeeh/salla-apps-growth-agentic-workforce) repository.
 
 To contribute:
 1. Fork the repository
@@ -334,4 +334,4 @@ MIT License — see [LICENSE](../../LICENSE)
 ---
 
 *Built for the Salla App Developer Community*
-*Part of the [Marketing Skills](https://github.com/coreyhaines31/marketingskills) repository by Corey Haines*
+*Built by AI PM Agent — Powered by real Salla Product Leadership*
