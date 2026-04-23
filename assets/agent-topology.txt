@@ -1,0 +1,239 @@
+SALLA APPS GROWTH AGENTIC WORKFORCE — AGENT TOPOLOGY
+Version 1.0.0 | 23 Agents | Saudi Arabia / MENA
+══════════════════════════════════════════════════════════════════════════════
+
+                        ╔══════════════════════════════╗
+                        ║   CHIEF GROWTH ORCHESTRATOR   ║
+                        ║   (Claude Code Skill Layer)   ║
+                        ╚══════════════╤═══════════════╝
+                                       │
+          ┌────────────────────────────┼────────────────────────────┐
+          │                            │                            │
+          ▼                            ▼                            ▼
+╔═════════════════╗          ╔══════════════════╗          ╔══════════════════╗
+║  TIER 1         ║          ║  TIER 2          ║          ║  TIER 3          ║
+║  INTELLIGENCE   ║◄────────►║  ACQUISITION     ║◄────────►║  ACTIVATION      ║
+║                 ║          ║                  ║          ║                  ║
+║ [18] Compet.   ║          ║ [01] Merchant    ║          ║ [03] Activation  ║
+║ [19] Segment.  ║          ║      Acquis.     ║          ║      Optim.      ║
+║ [22] Analytics ║          ║ [02] Install     ║          ║                  ║
+║ [23] Partner   ║          ║      Conv.       ║          ║ [10] Merchant    ║
+║                 ║          ║ [14] SEO Growth  ║          ║      Lifecycle   ║
+║   DATA FEEDS ──╫──────────╫──────────────────╫──────────╫► STATE MACHINE   ║
+╚═════════════════╝          ║ [15] Content     ║          ╚══════════════════╝
+                             ║      Marketing   ║
+                             ╚══════════════════╝
+          │                            │                            │
+          ▼                            ▼                            ▼
+╔═════════════════╗          ╔══════════════════╗          ╔══════════════════╗
+║  TIER 4         ║          ║  TIER 5          ║          ║  TIER 6          ║
+║  MONETIZATION   ║◄────────►║  RETENTION       ║◄────────►║  GROWTH LOOPS    ║
+║                 ║          ║                  ║          ║                  ║
+║ [04] Cross-Sell ║          ║ [06] Invoice     ║          ║ [11] Reviews     ║
+║ [05] Upsell     ║          ║      Recovery    ║          ║ [12] Ranking     ║
+║ [13] Revenue    ║          ║ [07] Sub.        ║          ║                  ║
+║      Expansion  ║          ║      Recovery    ║          ║ [16] Email ──────╫──► MERCHANTS
+║ [20] Offer Opt. ║          ║ [08] Retention   ║          ║ [17] WhatsApp ───╫──► (Primary)
+╚═════════════════╝          ║ [09] Churn Prev. ║          ╚══════════════════╝
+                             ╚══════════════════╝
+                                       │
+                                       ▼
+                        ╔══════════════════════════════╗
+                        ║  TIER 7: REPORTING           ║
+                        ║  [21] Executive Dashboard    ║
+                        ║       ↓ Weekly Reports       ║
+                        ║       ↓ Real-time Alerts     ║
+                        ║  APP DEVELOPER / FOUNDER     ║
+                        ╚══════════════════════════════╝
+
+
+══════════════════════════════════════════════════════════════════════════════
+MERCHANT LIFECYCLE FLOW (Agent 10 — Central State Machine)
+══════════════════════════════════════════════════════════════════════════════
+
+External     ──[01]──►  PROSPECT   ──[app.store.add]──►  INSTALLED
+Merchant               (targeted)                        (webhook)
+                                                             │
+                                                             ▼ [03]
+                                              ACTIVATING  ◄──┘
+                                             (onboarding)
+                                                  │
+                                                  ▼ first_value_action
+                                              ACTIVE
+                                             (using app) ──────────────────┐
+                                                  │                        │
+                                          5+ uses/30d                      │
+                                                  │                        │
+                                                  ▼                        │
+                                             ENGAGED                       │
+                                           (power user)                    │
+                                                  │                        │
+                                      health_score < 40                    │
+                                                  │                        │
+                                                  ▼                        │
+                                           AT-RISK    ──[09]──► SAVED ─────┘
+                                         (needs rescue)
+                                                  │
+                                      app.store.delete
+                                                  │
+                                                  ▼
+                                            CHURNED ──[07]──► RECOVERED
+                                          (cancelled)  win-back
+
+
+══════════════════════════════════════════════════════════════════════════════
+REAL-TIME EVENT FLOW (Salla Webhooks → Agent Response)
+══════════════════════════════════════════════════════════════════════════════
+
+Salla Platform
+    │
+    ├──► app.store.add ─────────────────────────►  [03] Activation Optim.
+    │    (new install)                              < 5 min: WhatsApp welcome
+    │                                                         │
+    │                                               [10] Lifecycle: INSTALLED→ACTIVATING
+    │
+    ├──► app.store.payment.failed ──────────────►  [06] Invoice Recovery
+    │    (payment error)                            < 60 sec: WhatsApp alert
+    │                                                         │
+    │                                               [10] Lifecycle: payment_status=failed
+    │
+    ├──► app.store.delete ──────────────────────►  [07] Subscription Recovery
+    │    (cancellation)                             < 1 hour: exit survey WhatsApp
+    │                                                         │
+    │                                               [10] Lifecycle: ACTIVE→CHURNED
+    │
+    └──► app.store.subscription.renewed ────────►  [22] Analytics: update health
+         (renewal success)                          [13] Revenue: log MRR
+                                                    [10] Lifecycle: payment_status=current
+
+
+══════════════════════════════════════════════════════════════════════════════
+AGENT COMMUNICATION KEY SIGNALS
+══════════════════════════════════════════════════════════════════════════════
+
+Signal                    │ From      │ To                │ Trigger
+──────────────────────────┼───────────┼───────────────────┼──────────────────
+merchant_state_change     │ [10]      │ ALL               │ Any lifecycle change
+health_score_alert (<40)  │ [22]      │ [08],[09],[21]    │ Score drops below 40
+payment_failed            │ Salla WH  │ [06],[10],[22]    │ Payment event
+app_installed             │ Salla WH  │ [03],[10],[22]    │ New install
+app_uninstalled           │ Salla WH  │ [07],[10],[22]    │ Cancellation
+competitor_change         │ [18]      │ [01],[02],[14],[15]│ Competitor update
+segment_update            │ [19]      │ [01],[04],[05],[09]│ Weekly re-segment
+activation_complete       │ [03]      │ [04],[10],[11]    │ First value achieved
+usage_threshold_80pct     │ [22]      │ [05],[13]         │ Plan limit approach
+review_submitted          │ Salla MCP │ [11],[12],[22]    │ New review on listing
+offer_test_result         │ [20]      │ requesting agent  │ A/B test conclusion
+partner_opportunity       │ [23]      │ [01],[15],[21]    │ Partnership signal
+
+
+══════════════════════════════════════════════════════════════════════════════
+CHANNEL DELIVERY ARCHITECTURE (Agents 16 & 17)
+══════════════════════════════════════════════════════════════════════════════
+
+ALL AGENTS (01–15, 18–20)
+           │
+           ▼ send_whatsapp / send_email requests
+    ┌──────────────────────────────────────────┐
+    │         FREQUENCY GOVERNOR               │
+    │  Max: 2 WhatsApp/week per merchant       │
+    │  Max: 1 Email per 3 days per merchant    │
+    │  Priority queue (highest urgency first)  │
+    └──────────┬──────────────────────────────┘
+               │
+     ┌─────────┴─────────┐
+     ▼                   ▼
+[17] WhatsApp         [16] Email
+ Marketing             Automation
+     │                   │
+     ▼                   ▼
+WhatsApp Biz API    customer-io
+(Saudi BSP)         resend
+     │                   │
+     ▼                   ▼
+Saudi Merchants     Merchant Inboxes
+(Primary Channel)   (Secondary Channel)
+
+
+══════════════════════════════════════════════════════════════════════════════
+SAUDI CALENDAR IMPACT ON AGENT BEHAVIOR
+══════════════════════════════════════════════════════════════════════════════
+
+PERIOD              │ ACQUISITION │ RETENTION │ REVENUE │ CHANNELS
+────────────────────┼─────────────┼───────────┼─────────┼──────────────────
+Normal              │ FULL        │ FULL      │ FULL    │ Standard timing
+Ramadan (months 1-2)│ REDUCED     │ FULL      │ PAUSED  │ Post-Iftar only
+Eid al-Fitr/Adha    │ PAUSED      │ GREETING  │ PAUSED  │ Celebratory only
+National Day Sep 23 │ PRIDE CAMP. │ FULL      │ LIGHT   │ Arabic patriotic
+White Friday (Nov)  │ MAXIMUM     │ FULL      │ MAXIMUM │ All channels peak
+Back-to-Business    │ HIGH        │ FULL      │ HIGH    │ Morning priority
+Summer (Jun-Aug)    │ LOW         │ FULL      │ LOW     │ Automated only
+
+
+══════════════════════════════════════════════════════════════════════════════
+NORTH STAR METRIC TREE
+══════════════════════════════════════════════════════════════════════════════
+
+                    NET REVENUE RETENTION (NRR)
+                    Target: > 110% (healthy) / > 120% (excellent)
+                           │
+              ┌────────────┴────────────┐
+              ▼                         ▼
+    EXPANSION MRR                CHURNED MRR
+    (drives NRR up)              (drives NRR down)
+         │                            │
+    ┌────┴────┐                  ┌────┴────┐
+    ▼         ▼                  ▼         ▼
+ Upsells  Cross-sells         Voluntary  Involuntary
+ [05]     [04]               churn      churn
+                               [07-09]   [06]
+              │                            │
+    ┌─────────┴─────────┐         ┌────────┴────────┐
+    ▼                   ▼         ▼                  ▼
+ New MRR         ARPU         Health           Payment
+(Installs)      Growth        Scores          Recovery
+ [01-02]        [13,20]       [08-09]          [06]
+    │
+    ▼
+Install Velocity
+  [01,12,14]
+    │
+    ▼
+Marketplace Rank
+    [12]
+    │
+    ▼
+Review Score
+   [11]
+
+══════════════════════════════════════════════════════════════════════════════
+AGENT QUICK REFERENCE
+══════════════════════════════════════════════════════════════════════════════
+
+[01] Merchant Acquisition        → Find new merchants | Daily scan
+[02] App Install Conversion      → Optimize listing → install | Weekly audit
+[03] Activation Optimization     → 72h first value | app.store.add trigger
+[04] Cross-Sell Offer            → Adjacent apps | Day 30+ trigger
+[05] Upsell Recommendation       → Plan upgrades | 80% usage trigger
+[06] Failed Invoice Recovery     → Dunning + retries | payment.failed trigger
+[07] Subscription Recovery       → Win-back | app.store.delete trigger
+[08] Retention Agent             → Proactive health | Daily monitoring
+[09] Churn Prevention            → Emergency save | health_score < 40
+[10] Merchant Lifecycle          → Central state machine | ALL events
+[11] Review & Rating Growth      → Drive reviews | Day 14 post-activation
+[12] Marketplace Ranking Opt.    → Improve position | Weekly ranking check
+[13] Revenue Expansion           → MRR growth coordination | Monthly review
+[14] SEO Growth                  → Organic discovery | Weekly SEO audit
+[15] Content Marketing           → Authority content | Weekly calendar
+[16] Email Automation            → Email delivery channel | Agent-triggered
+[17] WhatsApp Marketing          → WhatsApp channel (primary) | Agent-triggered
+[18] Competitive Intelligence    → Competitor monitoring | Daily scan
+[19] Merchant Segmentation       → Dynamic segments | Weekly refresh
+[20] Offer Optimization          → A/B testing | Continuous
+[21] Executive Dashboard         → Developer reporting | Weekly + alerts
+[22] Performance Analytics       → Measurement backbone | Real-time
+[23] Partner Intelligence        → Ecosystem monitoring | Weekly review
+
+══════════════════════════════════════════════════════════════════════════════
+Salla Apps Growth Agentic Workforce v1.0.0 | apps.salla.sa | Saudi Arabia
+══════════════════════════════════════════════════════════════════════════════
