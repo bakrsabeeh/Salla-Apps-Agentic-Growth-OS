@@ -333,5 +333,6 @@ MIT License — see [LICENSE](../../LICENSE)
 
 ---
 
-*Built for the Salla App Developer Community*
-*Built by AI PM Agent — Powered by real Salla Product Leadership*
+*Built for the Salla App Developer Community :)*
+
+*Built by AI PM Agent — Powered by a Real Senior Product Manager Behind Salla App Store Growth.*
