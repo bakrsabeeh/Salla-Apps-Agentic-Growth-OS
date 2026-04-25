@@ -314,6 +314,10 @@ When all 23 agents are running for 90+ days:
 6. **Compounding growth, not one-time campaigns** — Each improvement feeds the next
 
 ---
+## Agent Diagram
+<img width="7256" height="7100" alt="diagram" src="https://github.com/user-attachments/assets/d2415d27-f982-434c-86d8-38e7d768ef0e" />
+
+
 
 ## Contributing
 
